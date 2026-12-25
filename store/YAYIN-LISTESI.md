@@ -15,7 +15,6 @@
 - Uygulama erişimi: kısıtlama yok. Hedef kitle: 18+. İçerik derecelendirme anketi.
 - Haber, sağlık, finans, resmi kurum beyanları: uygulama bunlardan değil.
 - Kategori: İş (Business).
-- Uygulama içi ürün: premium_lifetime (tek seferlik), etkinleştir.
 ## 4. Veri güvenliği (AdMob beyanına dayalı; Console'da doğrula)
 - Toplanan ve paylaşılan: yaklaşık konum, cihaz veya diğer kimlikler, uygulama etkileşimleri, tanılama.
 - Amaç: reklam, analiz, dolandırıcılık önleme. Aktarımda şifreli: Evet. Hesap oluşturma: yok.
@@ -23,5 +22,5 @@
 ## 5. Test ve yayın
 - AdMob'da GDPR onay mesajını yayınla.
 - 13 Kasım 2023 sonrası açılan kişisel hesap: en az 12 test kullanıcısı, kesintisiz 14 gün kapalı test.
-- Gerçek cihazda: etiket ekleme/silme, geri al, PDF, yedekleme, satın alma, reklamlar. Ön yayın raporunu incele.
+- Gerçek cihazda: etiket ekleme/silme, geri al, PDF, yedekleme, ödüllü reklamla PDF kaydetme. Ön yayın raporunu incele.
 - Sürüm notları: surum-notlari-1.8.txt

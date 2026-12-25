@@ -19,7 +19,6 @@ import org.json.JSONObject
 class MainActivity : Activity() {
   private lateinit var web: WebView
   private lateinit var ads: Ads
-  private lateinit var premium: Premium
   private var files: ValueCallback<Array<Uri>>? = null
 
   private var backup: String? = null
@@ -41,8 +40,7 @@ class MainActivity : Activity() {
   override fun onCreate(b: Bundle?) {
     super.onCreate(b)
     web = WebView(this)
-    premium = Premium(this) { ads.update(); push() }
-    ads = Ads(this) { premium.active }
+    ads = Ads(this)
     ads.onConsent = { push() }
     val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -82,7 +80,6 @@ class MainActivity : Activity() {
       }
     }
     web.loadUrl("file:///android_asset/index.html")
-    premium.start()
     ads.start()
   }
 
@@ -108,12 +105,12 @@ class MainActivity : Activity() {
     if (req == 1) { files?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data)); files = null }
   }
 
-  override fun onResume() { super.onResume(); premium.restore(); ads.banner.resume() }
+  override fun onResume() { super.onResume(); ads.banner.resume() }
   override fun onPause() { ads.banner.pause(); super.onPause() }
-  override fun onDestroy() { premium.close(); ads.banner.destroy(); super.onDestroy() }
+  override fun onDestroy() { ads.banner.destroy(); super.onDestroy() }
 
   private fun push() = web.evaluateJavascript(
-    "window.setStatus&&setStatus(${premium.active},${ads.rewardUntil},${JSONObject.quote(premium.price)},${ads.privacyRequired})", null)
+    "window.setStatus&&setStatus(${ads.openThemes},${ads.privacyRequired})", null)
 
   private fun toast(id: Int) = Toast.makeText(this, id, Toast.LENGTH_SHORT).show()
 
@@ -121,6 +118,14 @@ class MainActivity : Activity() {
     val i = Intent(action).addCategory(Intent.CATEGORY_OPENABLE)
       .setType(if (req == 2) "application/json" else "*/*").putExtra(Intent.EXTRA_TITLE, "cv-backup.json")
     runCatching { startActivityForResult(i, req) }.onFailure { toast(R.string.file_error) }
+  }
+
+  private fun watchAd(then: () -> Unit) {
+    if (!ads.showReward(then) { toast(R.string.ad_skipped) }) toast(R.string.ad_wait)
+  }
+
+  private fun savePdf(name: String) {
+    if (ads.pdfCredit) printCv(name) else watchAd { ads.pdfCredit = true; printCv(name) }
   }
 
   private fun printCv(name: String) {
@@ -134,7 +139,7 @@ class MainActivity : Activity() {
         inner.onWrite(p, f, c, cb)
       override fun onFinish() {
         inner.onFinish()
-        web.postDelayed({ job?.let { if (!it.isCancelled && !it.isFailed) ads.afterExport() } }, 600)
+        web.postDelayed({ job?.let { if (!it.isCancelled && !it.isFailed) ads.pdfCredit = false } }, 600)
       }
     }
     val attrs = PrintAttributes.Builder().setMediaSize(if (java.util.Locale.getDefault().country in setOf("US", "CA", "MX")) PrintAttributes.MediaSize.NA_LETTER else PrintAttributes.MediaSize.ISO_A4)
@@ -143,12 +148,10 @@ class MainActivity : Activity() {
   }
 
   inner class Bridge {
-    @JavascriptInterface fun print(name: String) = runOnUiThread { printCv(name) }
+    @JavascriptInterface fun print(name: String) = runOnUiThread { savePdf(name) }
     @JavascriptInterface fun ready() = runOnUiThread { push() }
-    @JavascriptInterface fun buy() = runOnUiThread { if (!premium.buy()) toast(R.string.store_wait) }
-    @JavascriptInterface fun restore() = runOnUiThread { premium.restore() }
-    @JavascriptInterface fun unlock() = runOnUiThread {
-      if (!ads.showReward { push(); web.evaluateJavascript("set('th',want)", null) }) toast(R.string.ad_wait)
+    @JavascriptInterface fun unlock(theme: Int) = runOnUiThread {
+      watchAd { ads.unlockTheme(theme); push(); web.evaluateJavascript("set('th',$theme)", null) }
     }
     @JavascriptInterface fun tab(i: Int) = runOnUiThread { setTab(i) }
     @JavascriptInterface fun backup(json: String) = runOnUiThread {
