@@ -1,0 +1,18 @@
+<tr-TR>
+Yeni: tek sayfaya sığdır, özel bölüm ve eşleşme yüzdesiyle daha akıllı ilan kontrolü.
+</tr-TR>
+<en-US>
+New: fit to one page, a custom section, and a job ad check with a match score.
+</en-US>
+<de-DE>
+Neu: Auf eine Seite anpassen, eigener Abschnitt und Trefferquote zur Stellenanzeige.
+</de-DE>
+<es-ES>
+Novedades: ajuste a una página, sección propia y porcentaje de coincidencia con la oferta.
+</es-ES>
+<fr-FR>
+Nouveau : ajustement à une page, section personnalisée et score de correspondance.
+</fr-FR>
+<pt-BR>
+Novidades: ajuste em uma página, seção própria e compatibilidade com a vaga.
+</pt-BR>
