@@ -23,5 +23,10 @@ jobs:
           printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=upload\nkeyPassword=%s\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > keystore.properties
           gradle :app:bundleRelease --stacktrace
           cp app/build/outputs/bundle/release/app-release.aab out/CVAtolyesi-2.0.aab
+      - name: Imzasiz AAB (imza yoksa)
+        if: env.KEYSTORE_BASE64 == ''
+        run: |
+          gradle :app:bundleRelease --stacktrace
+          cp app/build/outputs/bundle/release/app-release.aab out/CVAtolyesi-2.0-imzasiz.aab
       - run: gh release create build-${{ github.run_number }} out/* --title "CVAtolyesi 2.0 (build ${{ github.run_number }})" --notes "test.apk telefona kurulur, .aab Play Console'a yuklenir"
         env: { GH_TOKEN: '${{ github.token }}' }

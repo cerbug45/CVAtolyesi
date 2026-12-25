@@ -1,0 +1,6 @@
+<tr-TR>
+İlk sürüm: CV ve ön yazını hazırla, PDF olarak kaydet.
+</tr-TR>
+<en-US>
+First release: build your resume and cover letter and save them as PDF.
+</en-US>
