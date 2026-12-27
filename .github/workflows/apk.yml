@@ -4,7 +4,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -18,10 +18,8 @@ jobs:
         with: { python-version: '3.12' }
       - name: Arayuz testleri
         run: |
-          pip install playwright==1.55.0
-          playwright install --with-deps chromium
           set -o pipefail
-          python tests/web_test.py 2>&1 | tee test.log || { echo "::error::$(tail -n 6 test.log | tr '\n' ' ')"; exit 1; }
+          { pip install playwright==1.55.0 && playwright install --with-deps chromium && python tests/web_test.py; } 2>&1 | tee test.log || { echo "::error::$(tail -n 8 test.log | tr '\n' ' ')"; exit 1; }
       - run: gradle :app:assembleDebug :app:lintDebug --stacktrace
       - run: mkdir out && cp app/build/outputs/apk/debug/app-debug.apk out/CVAtolyesi-2.1-test.apk
       - name: Play icin imzali AAB
