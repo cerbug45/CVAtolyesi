@@ -34,6 +34,8 @@ class MainActivity : Activity() {
   private var canGoBack = false
   private fun goHome() = web.evaluateJavascript("tab(0)", null)
 
+  // Android 13+ geri hareketi setTab() içindeki OnBackInvokedCallback ile yönetilir; bu yalnızca eski sürümler için
+  @android.annotation.SuppressLint("GestureBackNavigation")
   @Deprecated("Deprecated in Java")
   override fun onBackPressed() { if (canGoBack) goHome() else super.onBackPressed() }
 
