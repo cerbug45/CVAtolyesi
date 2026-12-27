@@ -34,6 +34,8 @@ class MainActivity : Activity() {
   private var canGoBack = false
   private fun goHome() = web.evaluateJavascript("tab(0)", null)
 
+  // Android 13+ geri hareketi setTab() içindeki OnBackInvokedCallback ile yönetilir; bu yalnızca eski sürümler için
+  @android.annotation.SuppressLint("GestureBackNavigation")
   @Deprecated("Deprecated in Java")
   override fun onBackPressed() { if (canGoBack) goHome() else super.onBackPressed() }
 
@@ -105,9 +107,9 @@ class MainActivity : Activity() {
     if (req == 1) { files?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data)); files = null }
   }
 
-  override fun onResume() { super.onResume(); ads.banner.resume() }
-  override fun onPause() { ads.banner.pause(); super.onPause() }
-  override fun onDestroy() { ads.banner.destroy(); super.onDestroy() }
+  override fun onResume() { super.onResume(); resumed = true; ads.banner.resume() }
+  override fun onPause() { resumed = false; ads.banner.pause(); super.onPause() }
+  override fun onDestroy() { adDialog?.dismiss(); ads.banner.destroy(); super.onDestroy() }
 
   private fun push() = web.evaluateJavascript(
     "window.setStatus&&setStatus(${ads.openThemes},${ads.privacyRequired})", null)
@@ -120,12 +122,45 @@ class MainActivity : Activity() {
     runCatching { startActivityForResult(i, req) }.onFailure { toast(R.string.file_error) }
   }
 
-  private fun watchAd(then: () -> Unit) {
-    if (!ads.showReward(then) { toast(R.string.ad_skipped) }) toast(R.string.ad_wait)
+  private var adDialog: AlertDialog? = null
+  private var resumed = false
+
+  /** onEarned ödül anında, then reklam sonuna kadar izlenip kapatılınca çalışır. */
+  private fun watchAd(onEarned: () -> Unit, then: () -> Unit) {
+    if (adDialog?.isShowing == true) return
+    if (ads.rewardReady) return showAd(onEarned, then)
+    var done = false
+    var waiter: (Boolean) -> Unit = {}
+    val timeout = Runnable { waiter(false) }
+    val handler = Handler(Looper.getMainLooper())
+    waiter = waiter@{ ok ->
+      if (done) return@waiter
+      done = true
+      handler.removeCallbacks(timeout); ads.cancelWait(waiter)
+      adDialog?.dismiss()
+      if (isFinishing || isDestroyed) return@waiter
+      // Arka plandayken reklam açma; kullanıcı dönünce butona yeniden basar
+      if (!ok) adFailed(onEarned, then) else if (resumed) showAd(onEarned, then)
+    }
+    adDialog = AlertDialog.Builder(this).setMessage(R.string.ad_loading)
+      .setNegativeButton(android.R.string.cancel) { d, _ -> d.cancel() }
+      .setOnCancelListener { done = true; handler.removeCallbacks(timeout); ads.cancelWait(waiter) }
+      .show()
+    handler.postDelayed(timeout, 15_000)
+    ads.whenReady(waiter)
+  }
+
+  private fun showAd(onEarned: () -> Unit, then: () -> Unit) =
+    ads.showReward(onEarned, { if (it) then() else toast(R.string.ad_skipped) }, { adFailed(onEarned, then) })
+
+  private fun adFailed(onEarned: () -> Unit, then: () -> Unit) {
+    adDialog = AlertDialog.Builder(this).setMessage(R.string.ad_failed)
+      .setPositiveButton(R.string.retry) { _, _ -> window.decorView.post { watchAd(onEarned, then) } }
+      .setNegativeButton(android.R.string.cancel, null).show()
   }
 
   private fun savePdf(name: String) {
-    if (ads.pdfCredit) printCv(name) else watchAd { ads.pdfCredit = true; printCv(name) }
+    if (ads.pdfCredit) printCv(name) else watchAd({ ads.pdfCredit = true }) { printCv(name) }
   }
 
   private fun printCv(name: String) {
@@ -151,7 +186,7 @@ class MainActivity : Activity() {
     @JavascriptInterface fun print(name: String) = runOnUiThread { savePdf(name) }
     @JavascriptInterface fun ready() = runOnUiThread { push() }
     @JavascriptInterface fun unlock(theme: Int) = runOnUiThread {
-      watchAd { ads.unlockTheme(theme); push(); web.evaluateJavascript("set('th',$theme)", null) }
+      watchAd({ ads.unlockTheme(theme) }) { push(); web.evaluateJavascript("set('th',$theme)", null) }
     }
     @JavascriptInterface fun tab(i: Int) = runOnUiThread { setTab(i) }
     @JavascriptInterface fun backup(json: String) = runOnUiThread {
