@@ -14,5 +14,16 @@ with sync_playwright() as p:
     for i in (1,2): g.evaluate(f'tab({i})')
     g.evaluate('setDoc(1);draft()');assert 'A' in g.inner_text('#cv')
     g.reload();assert n()==3
+    # Kapalı test hataları: kaydet ve reklam butonları her ekranda görünür kalmalı
+    assert 'inset:' not in g.content(), 'inset eski WebView surumlerinde yok'
+    def visible(sel):
+        b=g.locator(sel).bounding_box(); v=g.viewport_size
+        assert b and b['y']>=0 and b['y']+b['height']<=v['height'] and b['x']>=0 and b['x']+b['width']<=v['width']+1,(sel,v,b)
+    for w,h in ((320,480),(360,640),(412,915),(640,320),(800,1280)):
+        g.set_viewport_size({'width':w,'height':h})
+        for d in (0,1):
+            g.evaluate(f'tab(2);setDoc({d})'); visible('#pdfb')
+            g.evaluate('scrollTo(0,document.body.scrollHeight)'); visible('#pdfb')
+        g.evaluate('setDoc(0);tab(1);pick(4)'); visible('#pw button >> nth=0'); g.evaluate('hide()')
     assert not errors,errors
     print('OK')

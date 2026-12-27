@@ -4,7 +4,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
   namespace = "com.baris.cvmaker"
   compileSdk = 36
-  defaultConfig { applicationId = "com.baris.cvmaker"; minSdk = 24; targetSdk = 36; versionCode = 12; versionName = "2.0"
+  defaultConfig { applicationId = "com.baris.cvmaker"; minSdk = 24; targetSdk = 36; versionCode = 13; versionName = "2.1"
     // Varsayılan (debug): Google TEST kimlikleri
     manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     buildConfigField("String", "AD_BANNER", "\"ca-app-pub-3940256099942544/6300978111\"")

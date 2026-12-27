@@ -13,6 +13,8 @@ class Ads(private val activity: Activity) {
   private var started = false
   private var loading = false
   private var showing = false
+  private val waiters = mutableListOf<(Boolean) -> Unit>()
+  val rewardReady get() = reward != null
   /** Açık temalar: {"tema no": bitiş zamanı} */
   val openThemes: String get() = prefs.all.entries.filter { it.key.startsWith("theme_") }
     .joinToString(",", "{", "}") { "\"${it.key.removePrefix("theme_")}\":${it.value}" }
@@ -44,29 +46,40 @@ class Ads(private val activity: Activity) {
     if (loading || reward != null) return
     loading = true
     RewardedAd.load(activity, BuildConfig.AD_REWARD, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-      override fun onAdLoaded(a: RewardedAd) { reward = a; loading = false }
-      override fun onAdFailedToLoad(e: LoadAdError) { loading = false }
+      override fun onAdLoaded(a: RewardedAd) { reward = a; loading = false; notifyWaiters(true) }
+      override fun onAdFailedToLoad(e: LoadAdError) { loading = false; notifyWaiters(false) }
     })
   }
 
-  /** Ödüllü reklam. onEarned yalnızca reklam sonuna kadar izlenip kapatılınca çalışır. */
-  fun showReward(onEarned: () -> Unit, onSkipped: () -> Unit): Boolean {
-    if (showing) return true
+  private fun notifyWaiters(ok: Boolean) {
+    val w = waiters.toList(); waiters.clear(); w.forEach { it(ok) }
+  }
+
+  /** Reklam hazır olunca ya da yükleme başarısız olunca bir kez haber verir. */
+  fun whenReady(cb: (Boolean) -> Unit) {
+    if (reward != null) return cb(true)
+    waiters.add(cb)
     // Açılışta internet yoksa SDK başlamamış olabilir; yeniden dene
-    if (!started) { start(); return false }
-    val ad = reward ?: run { loadReward(); return false }
+    if (!started) start() else loadReward()
+  }
+
+  fun cancelWait(cb: (Boolean) -> Unit) { waiters.remove(cb) }
+
+  /**
+   * Ödüllü reklam. onEarned ödül kazanıldığı anda bir kez çalışır (uygulama kapansa da hak kaybolmaz),
+   * onClosed reklam kapanınca, onError reklam gösterilemezse çalışır.
+   */
+  fun showReward(onEarned: () -> Unit, onClosed: (Boolean) -> Unit, onError: () -> Unit) {
+    if (showing) return
+    val ad = reward ?: return onError()
     reward = null
     showing = true
     var earned = false
     ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-      override fun onAdDismissedFullScreenContent() {
-        showing = false; loadReward()
-        if (earned) onEarned() else onSkipped()
-      }
-      override fun onAdFailedToShowFullScreenContent(e: AdError) { showing = false; loadReward() }
+      override fun onAdDismissedFullScreenContent() { showing = false; loadReward(); onClosed(earned) }
+      override fun onAdFailedToShowFullScreenContent(e: AdError) { showing = false; loadReward(); onError() }
     }
-    ad.show(activity) { earned = true }
-    return true
+    ad.show(activity) { if (!earned) { earned = true; onEarned() } }
   }
 
   /** Bir ödüllü reklam yalnızca seçilen temayı 24 saatliğine açar. */
