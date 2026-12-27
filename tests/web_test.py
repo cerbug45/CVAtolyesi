@@ -25,5 +25,14 @@ with sync_playwright() as p:
             g.evaluate(f'tab(2);setDoc({d})'); visible('#pdfb')
             g.evaluate('scrollTo(0,document.body.scrollHeight)'); visible('#pdfb')
         g.evaluate('setDoc(0);tab(1);pick(4)'); visible('#pw button >> nth=0'); g.evaluate('hide()')
+    # Premium temalar: kilit korunur, galeride gerçek önizleme, uzun CV'de sayfa işaretleri yerinde
+    g.set_viewport_size({'width':360,'height':700})
+    assert g.evaluate('T.map((_,i)=>i).filter(i=>!isOpen(i)).join()')=='1,3,4,5,6,7,8,9,10,11,12,13,14'
+    g.evaluate('tab(1)'); assert g.locator('#th .tm').count()==13
+    g.evaluate("S.cvs=[{name:'Ayşe Yılmaz',exp:Array(12).fill('Uzman|Şirket|2020\\nAçıklama %20\\nİkinci madde').join('\\n\\n'),skill:Array.from({length:40},(_,i)=>'Beceri '+i).join(', ')}];S.p=0")
+    for i in (1,3,4,5,6,7,8,9,10,11,12,13,14):
+        g.evaluate(f'open[{i}]=9e15;S.th={i};tab(2)'); g.wait_for_timeout(150)
+        assert g.evaluate("[...document.querySelectorAll('#cv .rh')].length>0 && [...document.querySelectorAll('#cv .rh,#cv .pb')].every(x=>getComputedStyle(x).position=='absolute')"),i
+        assert g.evaluate("(()=>{const c=document.querySelector('#cv .cv'),o=c.getBoundingClientRect();return[...c.querySelectorAll('h1,h2,li,p,b')].every(x=>{const r=x.getBoundingClientRect();return !r.width||(r.left>=o.left-1&&r.right<=o.right+1)})})()"),('tasma',i)
     assert not errors,errors
     print('OK')
