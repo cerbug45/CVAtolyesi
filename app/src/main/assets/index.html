@@ -151,6 +151,66 @@ textarea{field-sizing:content;max-height:50vh}
 .cv .k-cert{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%202a7%207%200%20110%2014%207%207%200%20010-14zM7%2016l-2%206%207-3%207%203-2-6-5%202z%27/%3E%3C/svg%3E")}
 .cv .k-extra{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%203h8v8H3zM13%203h8v8h-8zM3%2013h8v8H3zM13%2013h8v8h-8z%27/%3E%3C/svg%3E")}
 </style>
+<style>/* Premium Elite: her premium temanın kendi düzeni. Ücretsiz temalar (t0, t2) ve ön yazı (.lt) etkilenmez */
+.cv:is(.t1,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14) :is(h1,h2,b){overflow-wrap:break-word;text-wrap:balance}
+.cv:is(.t1,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14) :is(main,aside,main>div){min-width:0}
+/* 1 Akademik: tarih sütunlu, sade bilimsel düzen */
+.cv.t1{padding:56px 60px}.cv.t1:before,.cv.t1:after{display:none}.cv.t1 h1{text-transform:none;letter-spacing:0;font-size:2.5em}
+.cv.t1 header .mono{display:none}.cv.t1 header{padding-bottom:16px}
+.cv.t1 h2{display:block;text-align:left;letter-spacing:.12em;border-bottom:1px solid var(--c);padding-bottom:4px;margin:24px 0 12px}.cv.t1 h2:before,.cv.t1 h2:after{display:none}
+.cv.t1 .en{position:relative;padding-left:128px}.cv.t1 .en>span{float:none;position:absolute;left:0;top:1px;width:114px;color:var(--c)}
+.cv.t1 .s:not(.k-exp,.k-edu,.k-cert)>div{padding-left:128px}.cv.t1 .k-skill ul{justify-content:flex-start}
+/* 3 Zarif: çerçeve, ortalanmış ve süslemeli */
+.cv.t3 h1{letter-spacing:.16em;font-size:2.4em}.cv.t3 header{border:0;padding-bottom:8px}
+.cv.t3 header:after{content:'◆';display:block;margin:14px auto 0;width:220px;line-height:1;font-size:9px;color:var(--c);background:linear-gradient(var(--c),var(--c)) left/96px 1px no-repeat,linear-gradient(var(--c),var(--c)) right/96px 1px no-repeat}
+.cv.t3 .k-sum p{text-align:center;font-style:italic;font-size:1.08em;padding:0 30px}.cv.t3 .k-sum h2{display:none}
+.cv.t3 .en{text-align:center}.cv.t3 .en>span{float:none;display:block;letter-spacing:.1em}.cv.t3 .en ul{list-style:none;padding:0}.cv.t3 .k-lang ul{display:flex;justify-content:center;gap:28px;list-style:none;padding:0}
+/* 4 Teal: modern profesyonel */
+.cv.t4 main{padding:42px 36px}.cv.t4 main h1{font-size:2.8em;letter-spacing:-.025em}.cv.t4 main h1+p{text-transform:uppercase;letter-spacing:.18em;font-size:.95em;color:var(--c);margin-top:6px}
+.cv.t4 aside{padding-top:42px}.cv.t4 aside img{border:5px solid #fff3}
+/* 5 Gece: uzman düzeni, sağ kenar çubuğu ve numaralı başlıklar */
+.cv.side.t5{grid-template-columns:1fr 250px;background:linear-gradient(to left,var(--c) 250px,#fff 250px)}.cv.t5 aside{grid-column:2;grid-row:1}.cv.t5 main{grid-column:1;grid-row:1;padding:42px 34px;counter-reset:bolum}
+.cv.t5 main h2{counter-increment:bolum;background:none;border:0;border-bottom:1px solid #d5dbe1;padding:0 0 7px}.cv.t5 main h2:before{content:counter(bolum,decimal-leading-zero);position:static;background:none;opacity:1;color:var(--c);font-weight:400;margin-right:12px}
+.cv.t5 .en>span{float:none;display:block}.cv.t5 main h1{text-transform:uppercase;letter-spacing:.04em;font-size:2.3em}
+/* 8 Mor: yaratıcı düzen */
+.cv.t8 aside{background:linear-gradient(160deg,#ffffff24 0 190px,transparent 190px)}.cv.t8 aside img{border-radius:80px 80px 14px 14px;height:178px;width:160px}
+.cv.t8:after{display:none}.cv.t8 main{padding:44px 34px}.cv.t8 main h1{font-size:3.1em;line-height:1.02;letter-spacing:-.03em}.cv.t8 main header{border:0}
+.cv.t8 main h2{display:inline-block;background:var(--c);color:#fff;border-radius:20px;padding:5px 16px}.cv.t8 main h2:after{display:none}.cv.t8 main .s h2:before{background:#fff}
+.cv.t8 main .en{border-left:3px solid #e6e0ee;padding-left:14px}
+/* 6 Mavi bant: kurumsal */
+.cv.t6 header{display:grid;grid-template-columns:1fr auto;column-gap:28px;align-content:center;border-bottom:8px solid #0003}.cv.t6 header>*{grid-column:1;margin-left:0}.cv.t6 header>:is(img,.mono){grid-column:2;grid-row:1/span 6;align-self:center;float:none}
+.cv.t6 header h1{font-size:2.6em}.cv.t6 header h1+p{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid #ffffff55}
+/* 7 Orman: fotoğraf solda, renkli başlık şeritleri */
+.cv.t7 header{display:grid;grid-template-columns:auto 1fr;column-gap:30px;align-content:center}.cv.t7 header:after{display:none}.cv.t7 header>*{grid-column:2}.cv.t7 header>:is(img,.mono){grid-column:1;grid-row:1/span 7;align-self:center;float:none;margin:0}
+.cv.t7 header:not(:has(img,.mono)){display:block}.cv.t7 header img{border-radius:6px;width:128px;height:150px}
+.cv.t7 main h2{position:relative;border:0;border-radius:4px;padding:7px 12px;background:#eef3ef;color:var(--c)}.cv.t7 main .en{padding-left:12px}
+/* 9 Mercan: ortalanmış yaratıcı başlık */
+.cv.t9 header{text-align:center;padding-top:34px;border-radius:0 0 50% 50%/0 0 26px 26px;box-shadow:none;padding-bottom:44px}.cv.t9 header :is(img,.mono){float:none;display:flex;margin:0 auto 12px}.cv.t9 header img{display:block}
+.cv.t9 header .c{display:inline-block;margin:6px 4px 0;padding:3px 12px;border:1px solid #fff6;border-radius:20px}.cv.t9 header h1{font-size:2.7em}
+/* 10 Editör: dergi düzeni */
+.cv.t10{padding:44px 56px}.cv.t10 h1{font-size:3.5em;line-height:1;letter-spacing:-.025em;color:#141414}.cv.t10 header h1+p{font-style:italic;color:var(--c);margin:8px 0}
+.cv.t10 header .c{display:inline-block;margin-right:16px}.cv.t10 .k-sum h2{display:none}.cv.t10 .k-sum p{font-size:1.2em;line-height:1.55;font-style:italic;margin-top:18px}
+/* 11 Zaman çizgisi */
+.cv.t11{padding:48px 52px}.cv.t11 .en>span{float:none;display:inline-block;background:var(--c);color:#fff;border-radius:4px;padding:1px 9px;margin-bottom:4px}.cv.t11 .en>span:empty{display:none}.cv.t11 .en>b{display:block}
+.cv.t11 header{padding-left:0}
+/* 12 İki sütun: tonlu yan sütun */
+.cv.two.t12{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto 1fr;column-gap:60px;padding-right:30px;background:linear-gradient(to left,#f3f6fa 270px,#fff 270px)}
+.cv.t12 header{grid-column:1;grid-row:1;align-self:start}.cv.t12 main{display:contents}.cv.t12 main>div:first-child{grid-column:1;grid-row:2;min-width:0}.cv.t12 main>div+div{grid-column:2;grid-row:1/span 2;border:0;padding:0;min-width:0}
+.cv.t12 header img{float:right}.cv.t12 h1{font-size:2.5em}.cv.t12 main>div+div .en>span{float:none;display:block}
+/* 13 Yönetici */
+.cv.t13 header{padding-top:44px;box-shadow:inset 0 0 0 10px var(--c),inset 0 0 0 11px #b89b5e88}.cv.t13 h1{font-weight:400;letter-spacing:.025em}.cv.t13 header h1+p{letter-spacing:.24em;text-transform:uppercase;font-size:.95em;color:#d8bd7e}
+.cv.t13 header .c{display:inline-block;margin:4px 10px}.cv.t13 .s h2{color:var(--c)}
+/* 14 ATS: tek sütun, süssüz, okuma sırası bozulmaz */
+.cv.t14{padding:48px 56px}.cv.t14 h1{font-size:2.2em;letter-spacing:0}.cv.t14 header{border-bottom:2px solid #111;padding-bottom:10px}.cv.t14 header .c{display:inline}.cv.t14 header .c~.c:before{content:'| ';color:#777}
+.cv.t14 header .c{margin-right:8px}.cv.t14 .en>span{font-style:italic;color:#333}
+/* Sayfa işaretleri: konumsuzdu, "Ad · 2/3" yazısı belgenin sonuna yığılıyor ve yetenek etiketlerinde boş kutular oluşuyordu */
+.cv:is(.t1,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14) .rh{position:absolute;right:40px;font-size:10px;line-height:14px;color:#777}.cv.t5 .rh{right:auto;left:40px}
+.cv:is(.t1,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14) .pb{position:absolute;left:0;right:0;border-top:2px dashed #9aa6b2}
+.cv:is(.t1,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14) li.sp{flex-basis:100%;border:0!important;padding:0;background:none!important}
+/* Tema galerisi */
+.tm{display:block;width:96px;height:135px;overflow:hidden;position:relative;border:1px solid #cdd8db;border-radius:4px;background:#fff;text-align:left;pointer-events:none;box-shadow:0 2px 6px #0002}.tm>.cv{transform:scale(.121);transform-origin:0 0}
+.th small{font-size:11px;opacity:.75}@media screen{.th button.on{box-shadow:0 0 0 2px var(--pr);background:var(--card)}.th button.on .tn:before{content:'✓ '}}
+</style>
 </head><body>
 <nav><button data-i="0" onclick="tab(0)"></button><button data-i="1" onclick="tab(1)"></button><button data-i="2" onclick="tab(2)"></button></nav>
 <div id="toast" role="status"></div>
@@ -274,15 +334,23 @@ function pick(i){if(!isOpen(i)){$('pw').firstChild.innerHTML=`<button class="b" 
 function setStatus(o,p){$('pv').style.display=p?'':'none';open=o;draw()}
 const list=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
 const entries=s=>(s||'').split(/\n\s*\n/).filter(x=>x.replace(/[|\s]/g,'')).map(b=>{const[h,...r]=b.trim().split('\n'),[a,c,d]=h.split('|');return`<div class="en"><span>${e(d)}</span><b>${e(a)}</b><p>${e(c)}</p>${r.length?'<ul>'+r.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':''}</div>`}).join('');
-function draw(){const d=D(),m=T[isOpen(S.th)?S.th:0];
+function cvBody(m,d){
  const sec=(k,x,h)=>x?`<div class="s k-${k}"><h2>${h||L[S.hl][H[k]]}</h2><div>${x}</div></div>`:'',ul=k=>{const l=list(d[k]);return sec(k,l.length?'<ul>'+l.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'')};
  const img=d.img&&m[1]!='ats'?`<img src="${d.img}">`:'',contact=['email','phone','city','link'].filter(k=>d[k]).map(k=>'<p class="c c-'+k+'">'+e(d[k])+'</p>').join(''),mono=!img&&d.name?`<i class="mono">${e(d.name.trim().split(/\s+/).filter((x,i,a)=>!i||i==a.length-1).map(x=>[...x][0]||'').join(''))}</i>`:'',head=`<h1>${e(d.name)}</h1><p><b>${e(d.title)}</b></p>`;
  const more=(d.xb||'').split('\n').filter(x=>x.trim()).map(x=>'<li>'+e(x)+'</li>').join('');
  const one=k=>k=='extra'?sec(k,more&&'<ul>'+more+'</ul>',e(d.xt)||V[S.hl][0]):k=='sum'?sec(k,d.sum&&'<p>'+e(d.sum)+'</p>'):k=='skill'||k=='lang'?ul(k):sec(k,entries(d[k])),gr=a=>S.ord.filter(k=>a.includes(k)).map(one).join('');
  const top=gr(['sum','exp','edu','cert','extra']),ex=gr(['skill','lang']);
  const body=m[1]=='side'?`<aside>${img||mono}<br>${contact}${ex}</aside><main>${head}${top}</main>`:m[1]=='two'?`<header>${img||mono}${head}${contact}</header><main><div>${gr(['sum','exp','edu'])}</div><div>${gr(['cert','skill','lang','extra'])}</div></main>`:`<header>${img||mono}${head}${contact}</header><main>${gr(S.ord)}</main>`;
- $('cv').innerHTML=`<div class="cv ${doc?'classic lt':m[1]+' t'+T.indexOf(m)}" style="--c:${S.col||m[2]};line-height:${S.lh};font-family:${FF[m[3]||0]};font-size:${S.fs}px;zoom:${(innerWidth-24)/W};width:${W}px">${doc?letterHtml(d):body}</div>`;
- $('th').innerHTML=T.map((m,i)=>`<button class="${i==S.th?'on':''}" style="--c:${m[2]}" onclick="pick(${i})"><i class="m m-${m[1]}"></i>${m[0]}${isOpen(i)?'':' 🔒'}</button>`).join('');check();
+ return body}
+// Tema kategorileri (yalnızca premium temalar), T sırasıyla
+const CAT={1:0,3:1,4:2,5:3,6:4,7:5,8:6,9:6,10:7,11:2,12:3,13:8,14:9};
+const CN={en:['Academic','Elegant','Modern','Specialist','Corporate','Classic','Creative','Editorial','Executive','ATS-friendly'],tr:['Akademik','Zarif','Modern','Uzman','Kurumsal','Klasik','Yaratıcı','Editoryal','Yönetici','ATS uyumlu'],es:['Académico','Elegante','Moderno','Especialista','Corporativo','Clásico','Creativo','Editorial','Ejecutivo','Apto ATS'],de:['Akademisch','Elegant','Modern','Fachlich','Business','Klassisch','Kreativ','Editorial','Führung','ATS-tauglich'],fr:['Académique','Élégant','Moderne','Spécialiste','Entreprise','Classique','Créatif','Éditorial','Direction','Compatible ATS'],pt:['Acadêmico','Elegante','Moderno','Especialista','Corporativo','Clássico','Criativo','Editorial','Executivo','Compatível ATS']};
+const cvTag=(m,i,style,inner)=>`<div class="cv ${m[1]} t${i}" style="--c:${S.col||m[2]};font-family:${FF[m[3]||0]};width:${W}px;${style}">${inner}</div>`;
+function thumb(m,i){const x=SM[S.ui],d={name:'Alex Morgan',title:x[0],email:'alex@example.com',phone:'+00 000 000',sum:x[1],exp:x[2]+'\n'+x[3],edu:x[4],skill:x[5],lang:x[6]};
+ return`<span class="tm" aria-hidden="true">${cvTag(m,i,'font-size:14px;line-height:1.45',cvBody(m,d))}</span>`}
+function draw(){const d=D(),m=T[isOpen(S.th)?S.th:0],body=cvBody(m,d);
+ $('cv').innerHTML=`<div lang="${S.hl}" class="cv ${doc?'classic lt':m[1]+' t'+T.indexOf(m)}" style="--c:${S.col||m[2]};line-height:${S.lh};font-family:${FF[m[3]||0]};font-size:${S.fs}px;zoom:${(innerWidth-24)/W};width:${W}px">${doc?letterHtml(d):body}</div>`;
+ const gal=T.map((m,i)=>`<button class="${i==S.th?'on':''}" aria-pressed="${i==S.th}" style="--c:${m[2]}" onclick="pick(${i})">${i in CAT?thumb(m,i):`<i class="m m-${m[1]}"></i>`}<span class="tn">${m[0]}${isOpen(i)?'':' 🔒'}</span>${i in CAT?`<small>${CN[S.ui][CAT[i]]}</small>`:''}</button>`).join('');if($('th')._h!=gal)$('th').innerHTML=$('th')._h=gal;check();
  $('sw').innerHTML=['','#1b2a3a','#0f5e63','#1d4e89','#2f5233','#5b1a2b','#6b2d5c','#9a4a1f','#222222'].map(c=>`<button class="dot ${c==S.col?'on':''}" style="background:${c||'#fff'}" onclick="set('col','${c}')">${c?'':'A'}</button>`).join('');
  $('or').innerHTML=S.ord.map((k,i)=>`<div class="row"><span>${k=='extra'?e(D().xt)||V[S.ui][0]:t(H[k])}</span><button class="b" onclick="up(${i})">↑</button></div>`).join('');paginate();document.fonts.ready.then(paginate)}
 const letter=/-(US|CA|MX)$/i.test(navigator.language),W=letter?816:794,PH=letter?1056:1123;
@@ -321,6 +389,8 @@ function pdf(){if(!D().name)return alert(t(29));draw();window.App?App.print((doc
 const N={en:'English',tr:'Türkçe',es:'Español',de:'Deutsch',fr:'Français',pt:'Português'};
 for(const id of['ui','hl']){$(id).innerHTML=Object.keys(N).map(k=>`<option value="${k}">${N[k]}</option>`).join('');$(id).value=S[id]}
 function apply(){document.documentElement.lang=S.ui;document.querySelectorAll('[data-i]').forEach(x=>x.textContent=t(+x.dataset.i));form();[$('lc').textContent,$('ll').textContent]=({tr:['Renk','Satır aralığı'],es:['Color','Interlineado'],de:['Farbe','Zeilenabstand'],fr:['Couleur','Interligne'],pt:['Cor','Espaçamento']})[S.ui]||['Color','Line spacing'];$('pp').textContent=pp()[0];$('bk').textContent=X[S.ui][0];$('ld').textContent=X[S.ui][1];letterForm();draw()}
+// Geç yüklenen yazı tipi satırları kaydırır: sayfa kırılımlarını yeniden hesapla
+document.fonts.addEventListener('loadingdone',paginate);
 let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=vw){vw=innerWidth;draw()}});
 $('fs').value=S.fs;$('lh').value=S.lh;apply();tab(0);window.App&&App.ready&&App.ready();
 </script></body></html>
